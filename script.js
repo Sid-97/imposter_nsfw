@@ -1,7 +1,8 @@
-const WORDS = [...new Set(globalThis.IMPOSTER_WORDS)];
+const WORD_CLUES = globalThis.IMPOSTER_WORD_CLUES ?? {};
+const WORDS = Object.keys(WORD_CLUES);
 
 if (WORDS.length === 0) {
-  throw new Error("The word list must contain at least one word.");
+  throw new Error("The word/clue list must contain at least one entry.");
 }
 
 const state = {
@@ -9,6 +10,8 @@ const state = {
   currentPlayer: 0,
   imposterIndex: 0,
   word: "",
+  clue: "",
+  clueEnabled: true,
   startingPlayer: 0,
   usedWords: new Set()
 };
@@ -55,6 +58,8 @@ function prepareRound() {
   state.currentPlayer = 0;
   state.imposterIndex = randomIndex(state.playerCount);
   state.word = availableWords[randomIndex(availableWords.length)];
+  state.clue = WORD_CLUES[state.word];
+  state.clueEnabled = $("#clue-enabled").checked;
   state.usedWords.add(state.word);
   state.startingPlayer = randomIndex(state.playerCount);
   showPassScreen();
@@ -63,6 +68,7 @@ function prepareRound() {
 function goHome() {
   state.usedWords.clear();
   state.word = "";
+  state.clue = "";
   showScreen("home-screen");
 }
 
@@ -81,8 +87,13 @@ function revealRole() {
   $("#role-kicker").textContent = isImposter ? "Your secret role is" : "Your secret word is";
   $("#role-icon").textContent = isImposter ? "!" : "★";
   $("#role-heading").textContent = isImposter ? "You’re the Imposter!" : state.word;
+  const imposterClue = $("#imposter-clue");
+  imposterClue.hidden = !(isImposter && state.clueEnabled);
+  imposterClue.querySelector("strong").textContent = state.clue;
   $("#role-hint").textContent = isImposter
-    ? "Blend in, listen carefully, and try to figure out the secret word."
+    ? state.clueEnabled
+      ? "Use the clue to blend in, and try to figure out the secret word."
+      : "Blend in, listen carefully, and try to figure out the secret word."
     : "Remember it, then give a clever one-word clue when it’s your turn.";
   showScreen("reveal-screen");
 }

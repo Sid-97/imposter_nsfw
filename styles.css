@@ -76,6 +76,17 @@ main { min-height: calc(100vh - 60px); }
 .player-picker button:disabled { opacity: .3; cursor: not-allowed; }
 .player-picker output { font-family: "Cormorant Garamond", Georgia, serif; font-size: 5rem; line-height: 1; font-weight: 600; color: var(--wine); }
 .range-label { margin: 0 0 29px; color: #94737c; font-size: .72rem; letter-spacing: .05em; }
+.clue-toggle { display: flex; align-items: center; gap: 14px; margin: 0 0 29px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 9px; background: var(--blush); text-align: left; cursor: pointer; }
+.clue-toggle > span:first-child { flex: 1; }
+.clue-toggle strong, .clue-toggle small { display: block; }
+.clue-toggle strong { color: var(--wine); font-size: .82rem; }
+.clue-toggle small { margin-top: 4px; color: var(--muted); font-size: .67rem; line-height: 1.35; }
+.clue-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle-track { position: relative; flex: 0 0 44px; width: 44px; height: 24px; border-radius: 99px; background: #c9adb4; transition: background .2s ease; }
+.toggle-track span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 2px 5px rgba(67, 8, 24, .25); transition: transform .2s ease; }
+.clue-toggle input:checked + .toggle-track { background: var(--crimson); }
+.clue-toggle input:checked + .toggle-track span { transform: translateX(20px); }
+.clue-toggle input:focus-visible + .toggle-track { outline: 3px solid rgba(164, 19, 60, .25); outline-offset: 2px; }
 
 .privacy-badge { display: inline-block; margin-bottom: 22px; padding: 6px 12px; border: 1px solid var(--rose); color: var(--crimson); border-radius: 99px; font-size: .64rem; letter-spacing: .15em; font-weight: 700; }
 .phone-illustration { width: 69px; height: 108px; margin: 0 auto 29px; display: grid; place-items: center; color: white; background: linear-gradient(155deg, #d74d70, #7d112d); border: 2px solid #5c0b22; border-radius: 13px; box-shadow: 0 12px 25px rgba(71,4,23,.22); transform: rotate(3deg); }
@@ -90,6 +101,9 @@ main { min-height: calc(100vh - 60px); }
 .role-card.is-imposter { background: linear-gradient(145deg, #fff3f5, #f7d8df); }
 .role-card.is-imposter .role-icon { background: linear-gradient(145deg, #cf2e53, #5d0a21); }
 .role-card.is-imposter .secret-word { color: #8c102f; font-size: clamp(2.4rem, 10vw, 3.7rem) !important; }
+.imposter-clue { margin: 18px auto 0; padding: 12px 20px; max-width: 290px; border: 1px solid rgba(164,19,60,.18); border-radius: 8px; background: rgba(255,255,255,.55); }
+.imposter-clue span { display: block; color: #94737c; text-transform: uppercase; letter-spacing: .13em; font-size: .58rem; font-weight: 700; }
+.imposter-clue strong { display: block; margin-top: 4px; color: var(--wine); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; }
 
 .ready-card .burst { width: 84px; height: 84px; margin: 0 auto 26px; display: grid; place-items: center; color: white; background: linear-gradient(145deg, #e2748f, #8a1230); border-radius: 50%; font-size: 1.8rem; box-shadow: 0 12px 28px rgba(111,15,39,.22); }
 .starter-note { margin: 29px 0 20px; padding: 19px; background: var(--blush); border-left: 3px solid var(--crimson); }

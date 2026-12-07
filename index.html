@@ -75,6 +75,14 @@
             <button id="increase-players" type="button" aria-label="Add a player">+</button>
           </div>
           <p class="range-label">Choose between 3 and 10</p>
+          <label class="clue-toggle" for="clue-enabled">
+            <span>
+              <strong>Give the imposter a clue</strong>
+              <small>Shows a related word instead of the secret word</small>
+            </span>
+            <input id="clue-enabled" type="checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"><span></span></span>
+          </label>
           <button id="begin-round-button" class="button button-primary" type="button">Deal Secret Roles <span>→</span></button>
         </div>
       </section>
@@ -95,6 +103,7 @@
           <p id="role-kicker" class="section-kicker">Your secret word is</p>
           <div id="role-icon" class="role-icon" aria-hidden="true">★</div>
           <h2 id="role-heading" class="secret-word">Bicycle</h2>
+          <p id="imposter-clue" class="imposter-clue" hidden><span>Your clue</span><strong></strong></p>
           <p id="role-hint" class="screen-copy">Remember it, then hide it from the next player.</p>
           <div class="shh-note">🤫 Keep it secret!</div>
           <button id="confirm-button" class="button button-dark" type="button">Got It — Hide My Role</button>
@@ -119,7 +128,7 @@
     </main>
 
     <footer>For consenting adults who enjoy a little deception.</footer>
-    <script src="words.js?v=3"></script>
-    <script src="script.js?v=3"></script>
+    <script src="word_clue.js?v=1"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>
